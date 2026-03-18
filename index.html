@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>for my favorite person 💗</title>
+<style>
+body{background:url('https://wallpapers.com/images/hd/mitsuba-sousuke-photographer-ri0b7upu6k312blr.jpg') no-repeat center/cover fixed;font-family:sans-serif;margin:0;height:100vh;display:flex;align-items:center;justify-content:center;color:#ff69b4;overflow:hidden}
+.container{background:rgba(255,255,255,.88);padding:28px;border-radius:35px;box-shadow:0 20px 50px rgba(255,105,180,.5);max-width:340px;text-align:center;border:10px solid #ff69b4}
+h1{font-size:2.8rem;margin:8px 0;text-shadow:1px 1px #ffb6c1}
+p{margin:10px 0;font-size:1.15rem}
+.emoji{font-size:5rem;cursor:pointer;transition:.4s}
+.emoji:hover{transform:scale(1.3) rotate(10deg)}
+button{background:#ff1493;color:#fff;border:none;padding:14px 32px;font-size:1.3rem;border-radius:50px;margin:10px 0;cursor:pointer;box-shadow:0 5px 15px rgba(255,20,147,.3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.modal-content{background:#fff;padding:35px 25px;border-radius:25px;max-width:300px;text-align:center;box-shadow:0 10px 30px rgba(255,105,180,.5)}
+.floating{position:absolute;font-size:2rem;animation:float 5s infinite ease-in-out;opacity:.6;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-50px)}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>hey babe</h1>
+<p>made this for you because I miss you so much even from far away</p>
+<div onclick="showNote()" class="emoji">👭</div>
+<p>tap the couple for a love note</p>
+<div style="display:flex;justify-content:center;gap:30px;margin:20px 0">
+<span onclick="showNote()" class="emoji" style="font-size:3.5rem">🌷</span>
+<span onclick="showNote()" class="emoji" style="font-size:3.5rem">🍓</span>
+</div>
+<button onclick="sendHug()">send a hug</button>
+<p id="counter" style="font-size:1.2rem;margin-top:8px">hugs sent: 0</p>
+</div>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<p id="note-text" style="font-size:1.35rem;line-height:1.5"></p>
+<button onclick="closeModal()" style="margin-top:15px">okay ily more</button>
+</div>
+</div>
+
+<script>
+const notes=["i love you more than anything in the world","my heart is with you always even when we're apart","you're the cutest person i know","thinking about you makes me smile","our love is stronger than any distance","you make me the happiest","ily so much it hurts in the best way","can't wait to hold you one day"];
+let hugs=0;
+function showNote(){
+  const m=document.getElementById('modal');
+  const t=document.getElementById('note-text');
+  t.innerHTML=notes[Math.floor(Math.random()*notes.length)] + '<br><span style="font-size:1rem">— your gf who adores you</span>';
+  m.style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function sendHug(){
+  hugs++;
+  document.getElementById('counter').innerText=`hugs sent: ${hugs}`;
+  for(let i=0;i<3;i++) setTimeout(()=>{fly('🤗')},i*150);
+  showNote();
+}
+function fly(emo){
+  const f=document.createElement('div');
+  f.textContent=emo;
+  f.style.position='fixed';
+  f.style.left=Math.random()*100+'vw';
+  f.style.bottom='-30px';
+  f.style.fontSize='2.5rem';
+  f.style.transition='all 3s cubic-bezier(0.25,0.1,0.25,1)';
+  document.body.appendChild(f);
+  setTimeout(()=>{f.style.transform=`translateY(-${window.innerHeight+100}px) rotate(${Math.random()*60-30}deg)`;f.style.opacity=0},100);
+  setTimeout(()=>{f.remove()},3500);
+}
+window.onload=function(){
+  for(let i=0;i<5;i++){
+    const h=document.createElement('div');
+    h.className='floating';
+    h.textContent='💕';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDelay=Math.random()*4+'s';
+    h.style.top=Math.random()*70+'vh';
+    document.body.appendChild(h);
+  }
+}
+</script>
+</body>
+</html>
